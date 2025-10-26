@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shimon Sadeh - RE/MAX Shiraz Jerusalem Real Estate</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1a202c;
+            /* Hide the default cursor */
+            cursor: none;
+        }
+
+        /* Define RE/MAX brand colors for easy use */
+        :root {
+            --remax-blue: #0053A0;
+            --remax-red: #DC1D35;
+            --light-gray: #F9FAFB;
+            --dark-text: #111827;
+        }
+
+        /* --- Custom Mouse Cursor --- */
+        /* This creates the two-part cursor effect */
+        #cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: var(--remax-red);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+        }
+
+        #cursor-outline {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(0, 83, 160, 0.5); /* Semi-transparent blue */
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            transition: width 0.3s ease, height 0.3s ease, border 0.3s ease;
+        }
+
+        /* Cursor "hover" state */
+        body.cursor-hover #cursor-dot {
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        body.cursor-hover #cursor-outline {
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(220, 29, 53, 0.7); /* Semi-transparent red */
+        }
+
+        /* --- Page Load & Scroll Animations --- */
+        
+        /* Initial state for scroll-triggered elements */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Visible state for scroll-triggered elements */
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Initial state for "meta" page load animations */
+        .reveal-on-load {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .reveal-on-load.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero background image */
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://placehold.co/1920x1080/666/fff?text=Jerusalem+Skyline');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax-like effect */
+        }
+        
+        /* Custom button style for RE/MAX Red */
+        .btn-red {
+            background-color: var(--remax-red);
+            color: white;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .btn-red:hover {
+            background-color: #b9152a;
+            transform: translateY(-2px);
+        }
+        
+        /* Custom button style for RE/MAX Blue */
+        .btn-blue-outline {
+            border: 2px solid var(--remax-blue);
+            color: var(--remax-blue);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .btn-blue-outline:hover {
+            background-color: var(--remax-blue);
+            color: white;
+        }
+        
+        /* Hide scrollbar for aesthetics */
+        /* ::-webkit-scrollbar {
+            display: none;
+        } */
+
+    </style>
+</head>
+<body class="leading-normal tracking-tight">
+
+    <!-- Custom Cursor Elements -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md shadow-sm z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo/Brand Name -->
+            <div class="reveal-on-load" style="transition-delay: 100ms;">
+                <a href="#" class="text-2xl font-bold text-gray-800 interactive-hover">
+                    Shimon Sadeh
+                </a>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#about" class="text-gray-600 hover:text-var(--remax-blue) interactive-hover reveal-on-load" style="transition-delay: 200ms;">About Me</a>
+                <a href="#listings" class="text-gray-600 hover:text-var(--remax-blue) interactive-hover reveal-on-load" style="transition-delay: 300ms;">Listings</a>
+                <a href="#contact" class="text-gray-600 hover:text-var(--remax-blue) interactive-hover reveal-on-load" style="transition-delay: 400ms;">Contact</a>
+                <a href="#contact" class="btn-red rounded-full px-6 py-2 font-medium interactive-hover reveal-on-load" style="transition-delay: 500ms;">
+                    Get in Touch
+                </a>
+            </div>
+            
+            <!-- Mobile Menu Button (Placeholder) -->
+            <div class="md:hidden">
+                <button class="text-gray-800 interactive-hover">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="h-screen flex items-center justify-center text-center text-white hero-bg">
+            <div class="relative z-10">
+                <h1 class="text-5xl md:text-7xl font-bold reveal-on-load" style="transition-delay: 600ms;">
+                    Shimon Sadeh
+                </h1>
+                <p class="text-xl md:text-2xl mt-4 text-gray-200 reveal-on-load" style="transition-delay: 750ms;">
+                    Your Key to Jerusalem Real Estate
+                </p>
+                <a href="#listings" class="mt-8 inline-block btn-red rounded-full px-8 py-3 text-lg font-medium interactive-hover reveal-on-load" style="transition-delay: 900ms;">
+                    View Featured Listings
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 bg-white fade-in-section">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+                <!-- Profile Image -->
+                <div>
+                    <img src="https://placehold.co/600x700/e2e8f0/333?text=Shimon+Sadeh" alt="Shimon Sadeh" class="rounded-lg shadow-xl object-cover w-full h-full">
+                </div>
+                
+                <!-- Bio Text -->
+                <div class="max-w-lg">
+                    <span class="text-sm font-semibold uppercase text-var(--remax-red)">About Me</span>
+                    <h2 class="text-4xl font-bold text-gray-800 mt-2">Expert Knowledge, Personal Service.</h2>
+                    <p class="text-gray-600 mt-6 text-lg">
+                        With years of experience in the dynamic Jerusalem market, I provide clients with unparalleled service and deep local expertise. My mission is to guide you through every step of the buying or selling process with integrity and professionalism.
+                    </p>
+                    <p class="text-gray-600 mt-4">
+                        As part of the globally recognized **RE/MAX Shiraz** team, I have the resources and network to find your perfect home or ideal buyer.
+                    </p>
+                    <a href="#contact" class="mt-8 inline-block btn-blue-outline rounded-full px-8 py-3 font-medium interactive-hover">
+                        Contact Shimon
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Listings Section -->
+        <section id="listings" class="py-24" style="background-color: var(--light-gray);">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 fade-in-section">
+                    <span class="text-sm font-semibold uppercase text-var(--remax-red)">Featured</span>
+                    <h2 class="text-4xl font-bold text-gray-800 mt-2">Current Listings</h2>
+                    <p class="text-gray-600 mt-4 text-lg max-w-2xl mx-auto">
+                        A selection of premier properties currently available in Jerusalem's most sought-after neighborhoods.
+                    </p>
+                </div>
+
+                <!-- Listings Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Listing Card 1 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 interactive-hover fade-in-section" style="transition-delay: 100ms;">
+                        <img src="https://placehold.co/600x400/ccc/fff?text=Property+in+Arnona" alt="Property in Arnona" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <span class="text-sm text-gray-500">Arnona, Jerusalem</span>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-2">Spacious Garden Apartment</h3>
+                            <p class="text-2xl font-bold text-var(--remax-blue) mt-2">₪ 4,400,000</p>
+                            <div class="flex justify-between text-gray-600 mt-4 pt-4 border-t">
+                                <span><strong>4</strong> Beds</span>
+                                <span><strong>2</strong> Baths</span>
+                                <span><strong>101</strong> Sq.M.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Listing Card 2 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 interactive-hover fade-in-section" style="transition-delay: 200ms;">
+                        <img src="https://placehold.co/600x400/ccc/fff?text=Property+in+Givat+Mesua" alt="Property in Givat Mesua" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <span class="text-sm text-gray-500">Givat Mesua, Jerusalem</span>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-2">Modern Penthouse Duplex</h3>
+                            <p class="text-2xl font-bold text-var(--remax-blue) mt-2">₪ 6,200,000</p>
+                            <div class="flex justify-between text-gray-600 mt-4 pt-4 border-t">
+                                <span><strong>5</strong> Beds</span>
+                                <span><strong>3</strong> Baths</span>
+                                <span><strong>150</strong> Sq.M.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Listing Card 3 -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 interactive-hover fade-in-section" style="transition-delay: 300ms;">
+                        <img src="https://placehold.co/600x400/ccc/fff?text=Property+in+Ramot" alt="Property in Ramot" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <span class="text-sm text-gray-500">Ramot, Jerusalem</span>
+                            <h3 class="text-2xl font-bold text-gray-800 mt-2">Charming Family Villa</h3>
+                            <p class="text-2xl font-bold text-var(--remax-blue) mt-2">₪ 7,900,000</p>
+                            <div class="flex justify-between text-gray-600 mt-4 pt-4 border-t">
+                                <span><strong>6</strong> Beds</span>
+                                <span><strong>4</strong> Baths</span>
+                                <span><strong>220</strong> Sq.M.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 text-center bg-white fade-in-section">
+            <div class="container mx-auto px-6">
+                <span class="text-sm font-semibold uppercase text-var(--remax-red)">Contact</span>
+                <h2 class="text-4xl font-bold text-gray-800 mt-2">Let's Find Your Home</h2>
+                <p class="text-gray-600 mt-4 text-lg max-w-xl mx-auto">
+                    Whether you're looking to buy your dream home or sell your current property, I'm here to help.
+                </p>
+                
+                <div class="mt-10 flex flex-col md:flex-row justify-center items-center gap-6">
+                    <a href="tel:050-999-3167" class="inline-block btn-red rounded-full px-10 py-4 text-lg font-medium interactive-hover w-full md:w-auto">
+                        Call Shimon: 050-999-3167
+                    </a>
+                    <a href="mailto:shimon.sadeh@remax.co.il" class="inline-block btn-blue-outline rounded-full px-10 py-4 text-lg font-medium interactive-hover w-full md:w-auto">
+                        Email Shimon
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12" style="background-color: var(--dark-text);">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <p class="text-lg font-bold text-white">Shimon Sadeh | RE/MAX Shiraz</p>
+            <p class="mt-2">HaUman 25, Jerusalem, Israel</p>
+            <p class="mt-1">Office: 02-674-4744 | Mobile: 050-999-3167</p>
+            <p class="mt-6 text-sm">&copy; 2025 Shimon Sadeh Real Estate. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Custom Cursor Logic ---
+            const cursorDot = document.getElementById('cursor-dot');
+            const cursorOutline = document.getElementById('cursor-outline');
+
+            let dotX = 0, dotY = 0;
+            let outlineX = 0, outlineY = 0;
+            
+            // Function to animate the outline cursor (lerp)
+            const animateOutline = () => {
+                outlineX += (dotX - outlineX) * 0.1; // Adjust 0.1 for more/less 'lag'
+                outlineY += (dotY - outlineY) * 0.1;
+                
+                cursorOutline.style.left = outlineX + 'px';
+                cursorOutline.style.top = outlineY + 'px';
+                
+                requestAnimationFrame(animateOutline);
+            };
+            
+            window.addEventListener('mousemove', (e) => {
+                dotX = e.clientX;
+                dotY = e.clientY;
+                
+                // Dot follows exactly
+                cursorDot.style.left = dotX + 'px';
+                cursorDot.style.top = dotY + 'px';
+            });
+            
+            // Start the outline animation
+            animateOutline();
+
+            // Find all interactive elements
+            document.querySelectorAll('.interactive-hover').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    document.body.classList.add('cursor-hover');
+                });
+                el.addEventListener('mouseleave', () => {
+                    document.body.classList.remove('cursor-hover');
+                });
+            });
+
+            // --- Scroll Animation Logic (Intersection Observer) ---
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // --- Page Load "Meta" Animations ---
+            // Trigger the animations after the DOM is loaded
+            const revealElements = document.querySelectorAll('.reveal-on-load');
+            revealElements.forEach(el => {
+                // Use a short timeout to ensure styles are applied
+                setTimeout(() => {
+                    el.classList.add('is-visible');
+                }, 100); // 100ms delay to start the transition
+            });
+
+        });
+    </script>
+</body>
+</html>
